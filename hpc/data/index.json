@@ -1,0 +1,34 @@
+{
+  "counts": {
+    "aspire_batch_profile_runs": 29,
+    "aspire_reference_columns": 13,
+    "aspire_reference_matrix_rows": 270,
+    "aspire_reference_runs": 3,
+    "aspire_runs": 30,
+    "aspire_selected_scales": 3,
+    "btc_baseline_runs": 7,
+    "cd_history_rows_total": 4290,
+    "four_node_variant_files": 13,
+    "gadi_basic_runs": 4,
+    "gamg_comparison_rows": 270,
+    "gamg_runs": 3
+  },
+  "dataset": "hpc-openfoam-comparison",
+  "definitions": {
+    "cd_relative_difference_percent": "abs(candidate_Cd - baseline_Cd) / abs(baseline_Cd) * 100",
+    "matched_reorder1_scales": "reorder=1 matched configuration at 1/2/4 nodes (14.411827 / 6.826626 / 3.117693 s/step); separate from the fastest presentation one-node run",
+    "presentation_fastest_scales": "fastest valid observed run per node count (13.649031 reorder=0 / 6.826626 / 3.117693 s/step); the presentation one-node point is not the matched reorder=1 control",
+    "selected_scale": "the reorder=1 recovered configuration at each node count; horizons differ and are not equal-work strong scaling",
+    "time_reduction_percent": "(baseline_average_s - candidate_average_s) / baseline_average_s * 100",
+    "time_relative_difference_percent": "(candidate_average_s - baseline_average_s) / baseline_average_s * 100"
+  },
+  "files": {
+    "aspire_btc_baselines.json": "b9aed601f398df7889a0b26f4243b70785d98d08baa9d70ee5c1995a50823dfc",
+    "aspire_reference_checks.json": "dddf1859ec1af20e682a6df131aa8a0567375e799a55d4537460cffe007d049c",
+    "aspire_runs.json": "21ea2867aa0db5d4ba1e2f0001b1bc81d3947579e643bf2745e8abba02123b75",
+    "gadi_partition.json": "9f04ae0362d38fdb0ffc0056af819a3cb1f52e62e81de9d91550cada071cba3c",
+    "gadi_runs.json": "95f44c168699367aa4b22ea8ce4691eba14fec35b13575862dba119052ea397d",
+    "gamg_runs.json": "97674b41455fbe476039ff7e55d54cedc761bb7c810296e02cdb570c5ebdbe76"
+  },
+  "schema_version": 1
+}

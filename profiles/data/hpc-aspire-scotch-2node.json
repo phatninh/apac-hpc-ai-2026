@@ -1,0 +1,102 @@
+{
+  "schema": "apac-engineering-profile-v1",
+  "name": "hpc-aspire-scotch-2node",
+  "title": "ASPIRE 2-node OpenFOAM v2512 Scotch case (256 ranks, 80 steps)",
+  "description": "Two-node stock OpenFOAM v2512 case with 128 MPI ranks per node, one thread per rank, Scotch decomposition and the bounded preparation-to-solver chain. The original script header requests one node; the actual submission overrides the node select and passes the matching experiment variables.",
+  "kind": "openfoam_batch",
+  "platform": "ASPIRE 2A (128 CPU cores per node)",
+  "variant": "stock",
+  "resources": {
+    "work_nodes": 2,
+    "ranks_per_node": 128,
+    "ranks": 256,
+    "cpus_per_node": 128,
+    "steps": 80,
+    "allocation": {
+      "nodes": 2,
+      "cpus_per_node": 128,
+      "memory_gb_per_node": 400,
+      "walltime_seconds": 1800,
+      "placement": "scatter:excl",
+      "shared_allocation": false
+    }
+  },
+  "preparation_scope": "same_job",
+  "runtime": {
+    "openfoam": "v2512",
+    "precision": "IEEE double",
+    "threads_per_rank": 1,
+    "mpi": {
+      "launcher": "mpirun",
+      "np": 256,
+      "flags": ["--ppn", "128", "--depth", "1", "--cpu-bind", "depth"],
+      "host_override": null,
+      "environment": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MPICH_RANK_REORDER_METHOD": "1",
+        "FOAM_FILEHANDLER": "uncollated",
+        "FI_VERBS_PREFER_XRC": "0"
+      },
+      "unset": ["FI_OFI_RXM_USE_SRX"]
+    }
+  },
+  "decomposition": {
+    "method": "scotch",
+    "order": "xyz",
+    "n_hierarchical": [16, 4, 4]
+  },
+  "case_setup": {
+    "edits": [
+      {"file": "system/include/caseDefinition", "key": "nCores", "value": "256"},
+      {"file": "system/include/caseDefinition", "key": "decompositionMethod", "value": "scotch"},
+      {"file": "system/include/caseDefinition", "key": "nHierarchical", "value": "(16 4 4)"},
+      {"file": "system/controlDict.noWrite", "key": "endTime", "value": "80"}
+    ],
+    "copies": [
+      {"from": "system/controlDict.noWrite", "to": "system/controlDict"},
+      {"from": "system/fvSolution.fixedIter", "to": "system/fvSolution"}
+    ]
+  },
+  "dictionary_delta": null,
+  "solver_extra_args": [],
+  "stages": [
+    {"id": "transport_probe", "argv": ["./mpi_transport_probe"], "parallel": true, "scope": "prelude"},
+    {"id": "decompose", "argv": ["decomposePar", "-constant"], "parallel": false, "scope": "preparation"},
+    {"id": "restore", "argv": ["restore0Dir", "-processor"], "parallel": false, "scope": "preparation"},
+    {"id": "renumber", "argv": ["renumberMesh", "-constant", "-overwrite", "-parallel"], "parallel": true, "scope": "case"},
+    {"id": "potential", "argv": ["potentialFoam", "-initialiseUBCs", "-parallel"], "parallel": true, "scope": "case"},
+    {"id": "boundary", "argv": ["applyBoundaryLayer", "-ybl", "0.0450244", "-parallel"], "parallel": true, "scope": "case"},
+    {"id": "solver", "argv": ["simpleFoam", "-parallel"], "parallel": true, "scope": "case"}
+  ],
+  "prerequisites": [
+    {
+      "id": "allocation_contract",
+      "requirement": "BENCH_NODES=2 with a matching 2-node allocation and EXPERIMENT=xs selects Scotch and the OFI xrc0 transport environment"
+    },
+    {
+      "id": "case_inputs",
+      "requirement": "case source provides 0.orig, constant, system, Allrun and mpi_transport_probe.c"
+    },
+    {
+      "id": "runtime_stack",
+      "requirement": "OpenFOAM v2512, Cray MPICH OFI libraries, the Scotch decomposition library and a C compiler are available, and a new scratch run directory does not already exist"
+    },
+    {
+      "id": "nodefile",
+      "requirement": "the allocated node file lists exactly 256 entries across two distinct nodes"
+    },
+    {
+      "id": "core_layout",
+      "requirement": "one MPI rank per physical core with one OpenMP thread and 400 GB memory on each node"
+    }
+  ],
+  "postconditions": [
+    "the transport probe exits successfully before case staging",
+    "Allrun exits successfully after decomposePar, restore0Dir, renumberMesh, potentialFoam, applyBoundaryLayer and simpleFoam",
+    "renumberMesh, potentialFoam, applyBoundaryLayer and simpleFoam logs reach End and the solver final Time equals 80",
+    "the solver log prints Average wall-clock time per time step and the final drag coefficient is positive and below 1"
+  ],
+  "reference_profile": null
+}

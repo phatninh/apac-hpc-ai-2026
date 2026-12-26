@@ -1,0 +1,444 @@
+{
+  "presentation": [
+    {
+      "second": 0,
+      "running": 1,
+      "transfer": 37
+    },
+    {
+      "second": 1,
+      "running": 4,
+      "transfer": 34
+    },
+    {
+      "second": 1,
+      "running": 7,
+      "transfer": 31
+    },
+    {
+      "second": 2,
+      "running": 11,
+      "transfer": 27
+    },
+    {
+      "second": 2,
+      "running": 14,
+      "transfer": 23
+    },
+    {
+      "second": 3,
+      "running": 17,
+      "transfer": 20
+    },
+    {
+      "second": 4,
+      "running": 22,
+      "transfer": 16
+    },
+    {
+      "second": 4,
+      "running": 26,
+      "transfer": 12
+    },
+    {
+      "second": 5,
+      "running": 31,
+      "transfer": 7
+    },
+    {
+      "second": 6,
+      "running": 37,
+      "transfer": 1
+    },
+    {
+      "second": 7,
+      "running": 37,
+      "transfer": 1
+    },
+    {
+      "second": 8,
+      "running": 33,
+      "transfer": 4
+    },
+    {
+      "second": 8,
+      "running": 32,
+      "transfer": 6
+    },
+    {
+      "second": 9,
+      "running": 28,
+      "transfer": 10
+    }
+  ],
+  "sweep-n38-chunk4096": [
+    {
+      "second": 0,
+      "running": 14,
+      "transfer": 0
+    },
+    {
+      "second": 0,
+      "running": 5,
+      "transfer": 0
+    },
+    {
+      "second": 1,
+      "running": 2,
+      "transfer": 36
+    },
+    {
+      "second": 1,
+      "running": 5,
+      "transfer": 33
+    },
+    {
+      "second": 2,
+      "running": 8,
+      "transfer": 30
+    },
+    {
+      "second": 3,
+      "running": 12,
+      "transfer": 26
+    },
+    {
+      "second": 3,
+      "running": 15,
+      "transfer": 23
+    },
+    {
+      "second": 4,
+      "running": 18,
+      "transfer": 20
+    },
+    {
+      "second": 5,
+      "running": 23,
+      "transfer": 15
+    },
+    {
+      "second": 5,
+      "running": 26,
+      "transfer": 12
+    },
+    {
+      "second": 6,
+      "running": 30,
+      "transfer": 8
+    },
+    {
+      "second": 7,
+      "running": 37,
+      "transfer": 1
+    },
+    {
+      "second": 8,
+      "running": 36,
+      "transfer": 2
+    },
+    {
+      "second": 9,
+      "running": 34,
+      "transfer": 4
+    },
+    {
+      "second": 9,
+      "running": 32,
+      "transfer": 5
+    }
+  ],
+  "sweep-n32-chunk4096": [
+    {
+      "second": 0,
+      "running": 2,
+      "transfer": 30
+    },
+    {
+      "second": 1,
+      "running": 5,
+      "transfer": 27
+    },
+    {
+      "second": 1,
+      "running": 8,
+      "transfer": 24
+    },
+    {
+      "second": 2,
+      "running": 12,
+      "transfer": 20
+    },
+    {
+      "second": 2,
+      "running": 16,
+      "transfer": 16
+    },
+    {
+      "second": 3,
+      "running": 19,
+      "transfer": 13
+    },
+    {
+      "second": 4,
+      "running": 23,
+      "transfer": 9
+    },
+    {
+      "second": 5,
+      "running": 27,
+      "transfer": 4
+    },
+    {
+      "second": 5,
+      "running": 30,
+      "transfer": 2
+    },
+    {
+      "second": 6,
+      "running": 30,
+      "transfer": 2
+    },
+    {
+      "second": 7,
+      "running": 29,
+      "transfer": 3
+    },
+    {
+      "second": 8,
+      "running": 26,
+      "transfer": 6
+    },
+    {
+      "second": 8,
+      "running": 26,
+      "transfer": 6
+    },
+    {
+      "second": 9,
+      "running": 24,
+      "transfer": 8
+    }
+  ],
+  "sweep-n38-chunk8192": [
+    {
+      "second": 0,
+      "running": 6,
+      "transfer": 0
+    },
+    {
+      "second": 1,
+      "running": 1,
+      "transfer": 37
+    },
+    {
+      "second": 1,
+      "running": 4,
+      "transfer": 34
+    },
+    {
+      "second": 2,
+      "running": 7,
+      "transfer": 31
+    },
+    {
+      "second": 2,
+      "running": 11,
+      "transfer": 27
+    },
+    {
+      "second": 3,
+      "running": 15,
+      "transfer": 23
+    },
+    {
+      "second": 4,
+      "running": 20,
+      "transfer": 17
+    },
+    {
+      "second": 4,
+      "running": 24,
+      "transfer": 14
+    },
+    {
+      "second": 5,
+      "running": 28,
+      "transfer": 9
+    },
+    {
+      "second": 6,
+      "running": 34,
+      "transfer": 3
+    },
+    {
+      "second": 7,
+      "running": 36,
+      "transfer": 2
+    },
+    {
+      "second": 7,
+      "running": 35,
+      "transfer": 3
+    },
+    {
+      "second": 8,
+      "running": 33,
+      "transfer": 5
+    },
+    {
+      "second": 9,
+      "running": 30,
+      "transfer": 8
+    }
+  ],
+  "sweep-n32-chunk2048": [
+    {
+      "second": 0,
+      "running": 7,
+      "transfer": 0
+    },
+    {
+      "second": 0,
+      "running": 3,
+      "transfer": 0
+    },
+    {
+      "second": 1,
+      "running": 2,
+      "transfer": 30
+    },
+    {
+      "second": 1,
+      "running": 4,
+      "transfer": 28
+    },
+    {
+      "second": 2,
+      "running": 7,
+      "transfer": 25
+    },
+    {
+      "second": 3,
+      "running": 10,
+      "transfer": 22
+    },
+    {
+      "second": 3,
+      "running": 13,
+      "transfer": 19
+    },
+    {
+      "second": 4,
+      "running": 16,
+      "transfer": 16
+    },
+    {
+      "second": 4,
+      "running": 20,
+      "transfer": 11
+    },
+    {
+      "second": 5,
+      "running": 23,
+      "transfer": 8
+    },
+    {
+      "second": 6,
+      "running": 27,
+      "transfer": 4
+    },
+    {
+      "second": 7,
+      "running": 31,
+      "transfer": 1
+    },
+    {
+      "second": 7,
+      "running": 29,
+      "transfer": 3
+    },
+    {
+      "second": 8,
+      "running": 29,
+      "transfer": 3
+    },
+    {
+      "second": 9,
+      "running": 27,
+      "transfer": 5
+    }
+  ],
+  "sweep-n38-chunk2048": [
+    {
+      "second": 0,
+      "running": 2,
+      "transfer": 36
+    },
+    {
+      "second": 1,
+      "running": 4,
+      "transfer": 34
+    },
+    {
+      "second": 1,
+      "running": 7,
+      "transfer": 31
+    },
+    {
+      "second": 2,
+      "running": 10,
+      "transfer": 28
+    },
+    {
+      "second": 2,
+      "running": 13,
+      "transfer": 25
+    },
+    {
+      "second": 3,
+      "running": 15,
+      "transfer": 23
+    },
+    {
+      "second": 4,
+      "running": 19,
+      "transfer": 19
+    },
+    {
+      "second": 4,
+      "running": 23,
+      "transfer": 15
+    },
+    {
+      "second": 5,
+      "running": 27,
+      "transfer": 11
+    },
+    {
+      "second": 6,
+      "running": 31,
+      "transfer": 7
+    },
+    {
+      "second": 7,
+      "running": 35,
+      "transfer": 2
+    },
+    {
+      "second": 8,
+      "running": 34,
+      "transfer": 4
+    },
+    {
+      "second": 8,
+      "running": 34,
+      "transfer": 4
+    },
+    {
+      "second": 9,
+      "running": 32,
+      "transfer": 6
+    }
+  ]
+}

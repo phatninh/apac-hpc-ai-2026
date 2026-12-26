@@ -1,0 +1,109 @@
+{
+  "schema": "apac-engineering-profile-v1",
+  "name": "hpc-gadi-agglomerator-1node",
+  "title": "Gadi 1-node OpenFOAM v2512 Scotch case with p-solver rank agglomeration (104 ranks, 40 steps)",
+  "description": "Experimental agglomerated variant of the stock Gadi case. The preparation and parallel stages run in one allocation; the effective solvers.p dictionary receives masterCoarsest processor agglomeration with 104 ranks per master only after applyBoundaryLayer and before simpleFoam.",
+  "kind": "openfoam_batch",
+  "platform": "Gadi (104 CPU cores per node)",
+  "variant": "agglomerator",
+  "resources": {
+    "work_nodes": 1,
+    "ranks_per_node": 104,
+    "ranks": 104,
+    "cpus_per_node": 104,
+    "steps": 40,
+    "allocation": {
+      "nodes": 4,
+      "cpus_per_node": 104,
+      "memory_gb_per_node": 416,
+      "walltime_seconds": 2400,
+      "placement": "whole_allocation",
+      "shared_allocation": true
+    }
+  },
+  "preparation_scope": "same_job",
+  "runtime": {
+    "openfoam": "v2512",
+    "precision": "IEEE double",
+    "threads_per_rank": 1,
+    "mpi": {
+      "launcher": "mpirun",
+      "np": 104,
+      "flags": ["--bind-to", "core", "--report-bindings"],
+      "host_override": {"hosts": 1, "slots_per_host": 104},
+      "environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      },
+      "unset": []
+    }
+  },
+  "decomposition": {
+    "method": "scotch",
+    "order": "xyz",
+    "n_hierarchical": [16, 8, 4]
+  },
+  "case_setup": {
+    "edits": [
+      {"file": "system/include/caseDefinition", "key": "nCores", "value": "104"},
+      {"file": "system/include/caseDefinition", "key": "decompositionMethod", "value": "scotch"},
+      {"file": "system/controlDict.noWrite", "key": "endTime", "value": "40"}
+    ],
+    "copies": [
+      {"from": "system/controlDict.noWrite", "to": "system/controlDict"},
+      {"from": "system/fvSolution.fixedIter", "to": "system/fvSolution"}
+    ]
+  },
+  "dictionary_delta": {
+    "file": "system/fvSolution",
+    "section": "solvers.p",
+    "insert_after": "solver GAMG;",
+    "applied_after_stage": "boundary",
+    "applied_before_stage": "solver",
+    "unchanged_during": ["renumber", "potential", "boundary"],
+    "settings": [
+      {"key": "processorAgglomerator", "value": "masterCoarsest"},
+      {"key": "nProcessorsPerMaster", "value": "104"}
+    ]
+  },
+  "solver_extra_args": ["-debug-switch", "masterCoarsest=1"],
+  "stages": [
+    {"id": "decompose", "argv": ["decomposePar", "-constant"], "parallel": false, "scope": "preparation"},
+    {"id": "restore", "argv": ["restore0Dir", "-processor"], "parallel": false, "scope": "preparation"},
+    {"id": "renumber", "argv": ["renumberMesh", "-constant", "-overwrite", "-parallel"], "parallel": true, "scope": "case"},
+    {"id": "potential", "argv": ["potentialFoam", "-initialiseUBCs", "-parallel"], "parallel": true, "scope": "case"},
+    {"id": "boundary", "argv": ["applyBoundaryLayer", "-ybl", "0.0450244", "-parallel"], "parallel": true, "scope": "case"},
+    {"id": "solver", "argv": ["simpleFoam", "-parallel"], "parallel": true, "scope": "case"}
+  ],
+  "prerequisites": [
+    {
+      "id": "case_inputs",
+      "requirement": "case template provides 0.orig, constant, system, fixedIter and noWrite dictionaries, and mesh files are linked before preparation"
+    },
+    {
+      "id": "runtime_stack",
+      "requirement": "OpenFOAM v2512 IEEE-double CPU build, OpenMPI and Scotch are available; the masterCoarsest debug switch must be registered before the solver stage"
+    },
+    {
+      "id": "fresh_case",
+      "requirement": "the target case directory does not exist before preparation, and the parallel arm starts only after the preparation completion marker exists with no postProcessing or PARALLEL.STARTED marker"
+    },
+    {
+      "id": "allocation",
+      "requirement": "four-node allocation with 416 CPUs and 1664 GB; this arm uses one explicit host subset through the MPI host selector"
+    },
+    {
+      "id": "treatment_stage",
+      "requirement": "processorAgglomerator entries stay absent through renumberMesh, potentialFoam and applyBoundaryLayer, and are inserted only before simpleFoam"
+    }
+  ],
+  "postconditions": [
+    "decomposePar -constant and restore0Dir -processor complete before the parallel stages",
+    "system/fvSolution equals the preparation snapshot during renumberMesh, potentialFoam and applyBoundaryLayer",
+    "only solvers.p in the effective system/fvSolution gains processorAgglomerator masterCoarsest and nProcessorsPerMaster 104 before simpleFoam",
+    "simpleFoam runs with debug switch masterCoarsest=1, reaches End at final Time 40, and prints Average wall-clock time per time step",
+    "solver binding reports cover 104 ranks with one rank per physical core and hardware thread 0"
+  ],
+  "reference_profile": "hpc-gadi-stock-1node"
+}

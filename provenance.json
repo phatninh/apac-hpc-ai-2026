@@ -1,0 +1,53 @@
+{
+  "project": "VNUHCM-Saigon Scalers | 9th APAC HPC-AI Competition, 2026",
+  "scope": "Offline analysis of retained measurements. Not an official score, a release of original launch scripts, or a new cluster run.",
+  "contributions": {
+    "preparation": "Ninh Hoang Tai Phat, for team preparation",
+    "competition_engineering": "Ninh Hoang Tai Phat and Tran Hai Dong, shared team work"
+  },
+  "organizer": {
+    "rules_and_application_notes": "https://github.com/hpcac/2026-APAC-HPC-AI/tree/3d050964d1008b97fb6d0d7ec5160087cd6883d9",
+    "common_baselines": "https://github.com/hpcac/2026-APAC-HPC-AI/blob/b4df52907f5bbb9152ef6ae902c925fc79d54417/5.%20Common%20Baselines.md",
+    "attribution": "HPC-AI Advisory Council. Organizer references and launch parameters are comparisons, not team inventions. No upstream scripts, images or model weights included."
+  },
+  "preparation": {
+    "setting": "July 2026. Three H100 MIG 2g.20gb slices across three machines. Client/router, prefill and decode on separate hosts for disaggregated inference. Single-slice colocated control. SGLang 0.5.10 over NIXL/TCP.",
+    "inputs": "Client measurements and serving snapshots, not APAC scoring workloads. Closed loop, offered load and prefix experiments answer different questions.",
+    "reservation_decoder": {"dtype": "auto", "kv_cache_dtype": "auto", "quantization": null, "memory_gib": {"weight": 15.28, "kv_cache": 2.01}, "token_capacity": 14609, "resolved_dtype": null},
+    "aggregation": "Equal weight per run after within-run reduction. Pool inter-token intervals only within a run. Paired contrasts subtract colocated from disaggregated within each pair before the median. No wire-time inference from the fitted intercept.",
+    "exclusions": "One failed warmup was replaced before the completed paired trials. A separate interrupted 64-token reservation probe is preserved without a throughput value."
+  },
+  "ai": {
+    "setting": "ASPIRE 2A+, 16 H100 GPUs on two nodes. Qwen/Qwen3-235B-A22B-Instruct-2507-FP8. BF16 KV allocation observed in the reference and six detailed runs.",
+    "client": "AIPerf 0.12.0; streaming chat completions, closed loop, equal worker count and concurrency, seed 2026, first_turn_prefix, target input/output 4000/200 with zero configured spread; 60 s warmup, 120 s profiling, 30 s grace.",
+    "presented_nixl_backend": "UCX",
+    "n36_export_percentiles_ms": {
+      "aggregate-30": {"ttft_p95": 1737.1921176999997, "itl_p5": 18.594514513567837, "itl_p95": 19.68212796155779},
+      "aggregate-39": {"ttft_p95": 1530.487187999999, "itl_p5": 21.36049828040201, "itl_p95": 23.195764862311556}
+    },
+    "traced_decoder": {"num_reserved_decode_tokens": 512, "transfer_backend": "nixl", "tensor_parallel": 8, "expert_parallel": 8, "data_parallel": 1},
+    "aggregation": "Profiling requests meet both TTFT <= 3000 ms and request-average ITL <= 20 ms. Errors remain in the denominator. Exported goodput in requests/s times 200; not count divided by nominal time. Observed token lengths are not overwritten.",
+    "coverage": "One organizer reference and 50 team exports, including six with individual request timings. Run labels do not imply chronological order. Four additional attempts in this collection ended without an export.",
+    "timing": "Profiling start and end offsets in ms from the earliest profiling request_start_ns per run. Opening requests start before the earliest profiling request_end_ns. No requests removed from scoring. Prefill and decode batch samples use ten wall-clock second labels from the export start, not per-request times.",
+    "unscored_attempts": [
+      {"planned_concurrency": 32, "planned_variant": "base", "exit_status": 1},
+      {"planned_concurrency": 32, "planned_variant": "4096-token prefill chunk", "exit_status": 1},
+      {"planned_concurrency": 32, "planned_variant": "128-request decode cap", "exit_status": 1},
+      {"planned_concurrency": 32, "planned_variant": "NVLS variant", "exit_status": 1}
+    ],
+    "limits": "The latency benchmark does not measure model accuracy. Worker layout, batching and concurrency varied together."
+  },
+  "hpc": {
+    "setting": "OpenCFD OpenFOAM v2512, IEEE double precision simpleFoam, 65M static DrivAer mesh. ASPIRE 2A and Gadi measured separately.",
+    "aggregation": "Printed average wall-clock time per step from step two. Different horizons of 40/80/150 steps do not form an equal-work scaling test. Use within-platform comparisons only.",
+    "partition": "Gadi four-node stock core-bound case. From decomposePar (SHA-256 d76163021d72b802b6ebb27a0285b7035f451e4dce90e8d2bdaec0ea6ba389fd): cells indexed by rank; one [lower rank, higher rank, shared faces] entry per reciprocal pair. Both directions and per-rank totals checked before reduction. Host blocks from solver binding reports. Geometry, not message counts or bytes.",
+    "aspire": "The plotted profiles have 10, 6 and 4 runs at one, two and four nodes. MPI rank reordering was off, on and on respectively. Other transport and reordering settings are separate comparisons.",
+    "gadi": "GAMG comparison against same-scale stock solves. F3 checks each endpoint Cd within 0.5% of its baseline. Differences between allocations and diagnostic settings limit timing attribution. The binding screen was ordered, not randomized."
+  },
+  "visualization": {
+    "setting": "Separate one-node Gadi simulation, 104 ranks, SIMPLE step 150. Two fixed sampled planes only; Float32 export, not solver precision or full-volume output.",
+    "mesh_source": "Mark Wasserman and Sergey Lesnik, Mesh files for the 1st OpenFOAM HPC Challenge (OHC-1), v2. https://doi.org/10.5281/zenodo.15012221",
+    "mesh_license": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+    "changes": "Team flow simulation and sampling; polygon indices, coordinates, velocity and kinematic pressure re-encoded for offline rendering. Kinematic Cp uses reference pressure zero and 38.889 m/s free stream. Statistics are unweighted point statistics; entire-plane clipping counts accompany cropped figures."
+  }
+}

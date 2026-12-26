@@ -1,0 +1,170 @@
+{
+  "attribution": {
+    "changes": "Selected two flow sampling planes; decoded inline-binary VTP coordinates, polygon connectivity and kinematic pressure/velocity fields; derived velocity magnitude and kinematic pressure coefficient; rendered offline without VTK.",
+    "citation": "Wasserman & Lesnik, Mesh files for the 1st OpenFOAM HPC Challenge (OHC-1), v2",
+    "doi": "10.5281/zenodo.15012221",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://doi.org/10.5281/zenodo.15012221"
+  },
+  "color_scales": {
+    "cp": [
+      -2.0,
+      1.0
+    ],
+    "speed_m_s": [
+      0.0,
+      65.0
+    ]
+  },
+  "planes": {
+    "centreline_y0": {
+      "arrays": {
+        "connectivity": {
+          "dtype": "int32",
+          "meaning": "point indices in polygon order; a repeated index separates a bridge or hole loop",
+          "shape": [
+            543445
+          ]
+        },
+        "offsets": {
+          "dtype": "int32",
+          "meaning": "exclusive cumulative end offsets into connectivity",
+          "shape": [
+            134349
+          ]
+        },
+        "p": {
+          "dtype": "float32",
+          "meaning": "kinematic pressure (p/rho)",
+          "shape": [
+            140823
+          ],
+          "units": "m^2/s^2"
+        },
+        "points": {
+          "dtype": "float32",
+          "shape": [
+            140823,
+            3
+          ],
+          "units": "m"
+        },
+        "velocity": {
+          "dtype": "float32",
+          "meaning": "sampled velocity vector field U",
+          "shape": [
+            140823,
+            3
+          ],
+          "units": "m/s"
+        }
+      },
+      "bounds_m": {
+        "x": [
+          -40.0,
+          80.0
+        ],
+        "y": [
+          -0.0006850981153547764,
+          9.726286225486547e-05
+        ],
+        "z": [
+          -0.3176000118255615,
+          19.68239974975586
+        ]
+      },
+      "description": "vertical streamwise section",
+      "file": "plane_centreline_y0.npz",
+      "plane": "y = 0 m",
+      "point_count": 140823,
+      "polygon_count": 134349,
+      "polygon_vertex_count": 543445,
+      "projection_axes": [
+        "x",
+        "z"
+      ],
+      "source_sha256": "24e95a708a3b3dd3515be1dc84e1611edafa54f3d4b546080de1fa430ae0aa1b"
+    },
+    "horizontal_z055": {
+      "arrays": {
+        "connectivity": {
+          "dtype": "int32",
+          "meaning": "point indices in polygon order; a repeated index separates a bridge or hole loop",
+          "shape": [
+            610548
+          ]
+        },
+        "offsets": {
+          "dtype": "int32",
+          "meaning": "exclusive cumulative end offsets into connectivity",
+          "shape": [
+            151359
+          ]
+        },
+        "p": {
+          "dtype": "float32",
+          "meaning": "kinematic pressure (p/rho)",
+          "shape": [
+            155529
+          ],
+          "units": "m^2/s^2"
+        },
+        "points": {
+          "dtype": "float32",
+          "shape": [
+            155529,
+            3
+          ],
+          "units": "m"
+        },
+        "velocity": {
+          "dtype": "float32",
+          "meaning": "sampled velocity vector field U",
+          "shape": [
+            155529,
+            3
+          ],
+          "units": "m/s"
+        }
+      },
+      "bounds_m": {
+        "x": [
+          -40.0,
+          80.0
+        ],
+        "y": [
+          -22.0,
+          22.0
+        ],
+        "z": [
+          0.5499683022499084,
+          0.5500375032424927
+        ]
+      },
+      "description": "horizontal section",
+      "file": "plane_horizontal_z055.npz",
+      "plane": "z = 0.55 m",
+      "point_count": 155529,
+      "polygon_count": 151359,
+      "polygon_vertex_count": 610548,
+      "projection_axes": [
+        "x",
+        "y"
+      ],
+      "source_sha256": "b3548b42a976d3072168725a2067bbce0322e9904fa8d2c4e7fc901e04cbeefe"
+    }
+  },
+  "reference": {
+    "cp_definition": "p / (0.5 * U_inf^2)",
+    "cp_denominator_m2_s2": 756.1771605000001,
+    "free_stream_speed_m_s": 38.889
+  },
+  "schema": "sampled-flow-planes/1",
+  "units": {
+    "coordinates": "m",
+    "cp": "dimensionless",
+    "kinematic_pressure": "m^2/s^2",
+    "velocity": "m/s"
+  }
+}

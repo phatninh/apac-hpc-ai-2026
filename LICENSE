@@ -1,0 +1,54 @@
+Beyond the fastest run — APAC HPC-AI 2026
+
+Code: MIT License
+
+The MIT License below applies to the authors' original software, including
+Python source, tests and Typst layout code. It does not cover the content
+that the software reads, embeds or produces.
+
+Copyright (c) 2026 Ninh Hoang Tai Phat and Tran Hai Dong
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Article, figures and data: Creative Commons Attribution 4.0 International
+
+To the extent we hold rights in them, our original article and methods,
+charts, renders, cover, reading sample, team measurements and derived
+datasets are licensed under CC BY 4.0:
+https://creativecommons.org/licenses/by/4.0/
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Suggested credit: Ninh Hoang Tai Phat and Tran Hai Dong, VNUHCM-Saigon
+Scalers, “Beyond the fastest run” (2026), CC BY 4.0. Include the source
+link where available, link the license and indicate changes. No rights
+are claimed in facts or other material not subject to exclusive rights.
+
+For DrivAer views and fields, retain the underlying mesh credit as well:
+Mark Wasserman and Sergey Lesnik, Mesh files for the 1st OpenFOAM HPC
+Challenge (OHC-1), v2, https://doi.org/10.5281/zenodo.15012221, CC BY 4.0.
+Our changes include simulation, sampling, field conversion, rendering,
+cropping and layout. We also adjusted contrast in the surface mesh overview.
+
+Exclusions
+
+The team presentation (docs/presentation.pdf) is provided for viewing and
+is excluded from both grants. Third-party material, including organizers'
+reference data, logos, names, trademarks and embedded fonts, remains subject
+to its own terms. Neither license implies endorsement by the team, the
+organizers, institutions or other rights holders.

@@ -1,0 +1,10 @@
+{
+  "reserved_tokens": 64,
+  "pool_tokens": 14609,
+  "runtime_version": "0.5.10",
+  "last_observed_progress": 148,
+  "planned_requests": 160,
+  "throughput_rps": null,
+  "status": "incomplete",
+  "limitation": "No final client export or post-run snapshot. The unobserved requests are not classified as errors. Cause unresolved."
+}

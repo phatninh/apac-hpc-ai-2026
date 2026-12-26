@@ -1,0 +1,174 @@
+{
+  "schema": "apac-engineering-profile-v1",
+  "name": "ai-team-direct",
+  "title": "Qwen3-235B PD team deployment, direct launch (N38, chunk 4096)",
+  "description": "Two-node team deployment with two prefill workers TP4 and one decode worker TP8/EP8. Prefill workers explicitly set chunked prefill 4096 and max prefill tokens 8192. The job prewarms weights, starts workers, waits for health, starts the production router and runs the official client.",
+  "kind": "inference_deployment",
+  "platform": "ASPIRE 2A+ (2 nodes x 8 H100 GPUs)",
+  "resources": {
+    "nodes": 2,
+    "cpus_per_node": 112,
+    "gpus_per_node": 8,
+    "memory_gb_per_node": 1880,
+    "walltime_seconds": 1800,
+    "placement": "scatter:excl"
+  },
+  "serving": {
+    "engine": "sglang",
+    "container": {
+      "engine": "enroot",
+      "name": "sglang"
+    },
+    "model_path": "@model_directory",
+    "served_model_name": "qwen",
+    "trust_remote_code": true,
+    "context_length": 8192,
+    "mem_fraction_static": 0.9,
+    "disaggregation_transfer_backend": "nixl",
+    "host": "0.0.0.0",
+    "weight_precision": "FP8",
+    "kv_cache_precision": "BF16",
+    "prefill_effective": {
+      "chunked_prefill_size": 4096,
+      "max_prefill_tokens": 8192
+    },
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": "{gpus}",
+      "UCX_NET_DEVICES": "@transport_devices",
+      "UCX_POSIX_USE_PROC_LINK": "n",
+      "TRITON_CACHE_DIR": "/tmp/sglang-{id}/triton",
+      "TORCHINDUCTOR_CACHE_DIR": "/tmp/sglang-{id}/inductor",
+      "TMPDIR": "/tmp"
+    }
+  },
+  "workers": [
+    {
+      "id": "prefill-0",
+      "mode": "prefill",
+      "node": 0,
+      "gpus": [0, 1, 2, 3],
+      "tensor_parallel": 4,
+      "expert_parallel": 1,
+      "bootstrap_port": 9000,
+      "max_running_requests": null,
+      "port": 30100,
+      "extra_args": ["--chunked-prefill-size", "4096", "--max-prefill-tokens", "8192"]
+    },
+    {
+      "id": "prefill-1",
+      "mode": "prefill",
+      "node": 0,
+      "gpus": [4, 5, 6, 7],
+      "tensor_parallel": 4,
+      "expert_parallel": 1,
+      "bootstrap_port": 9001,
+      "max_running_requests": null,
+      "port": 30101,
+      "extra_args": ["--chunked-prefill-size", "4096", "--max-prefill-tokens", "8192"]
+    },
+    {
+      "id": "decode-0",
+      "mode": "decode",
+      "node": 1,
+      "gpus": [0, 1, 2, 3, 4, 5, 6, 7],
+      "tensor_parallel": 8,
+      "expert_parallel": 8,
+      "bootstrap_port": null,
+      "max_running_requests": 256,
+      "port": 30200,
+      "extra_args": []
+    }
+  ],
+  "router": {
+    "container": {
+      "engine": "enroot",
+      "name": "sglang"
+    },
+    "node": 0,
+    "host": "0.0.0.0",
+    "port": 8000,
+    "executable": ["python3", "-m", "sglang_router.launch_router"],
+    "disaggregation": true
+  },
+  "benchmark": {
+    "client": "aiperf",
+    "version": "0.12.0",
+    "container": {
+      "engine": "enroot",
+      "name": "aiperf"
+    },
+    "url": "http://127.0.0.1:8000",
+    "endpoint_type": "chat",
+    "endpoint": "/v1/chat/completions",
+    "model": "qwen",
+    "tokenizer": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "streaming": true,
+    "header_accept": "text/event-stream",
+    "concurrency": 38,
+    "workers_max": 38,
+    "api_key": "NOT_USED",
+    "warmup_duration_seconds": 60,
+    "benchmark_duration_seconds": 120,
+    "benchmark_grace_period_seconds": 30,
+    "synthetic_input_tokens_mean": 4000,
+    "synthetic_input_tokens_stddev": 0,
+    "output_tokens_mean": 200,
+    "output_tokens_stddev": 0,
+    "extra_inputs": [
+      "min_tokens:200",
+      "max_tokens:200",
+      "ignore_eos:true",
+      "temperature:0.0",
+      "repetition_penalty:1.0"
+    ],
+    "num_dataset_entries": 12800,
+    "random_seed": 2026,
+    "cache_bust": "first_turn_prefix",
+    "goodput": {
+      "time_to_first_token_ms": 3000,
+      "inter_token_latency_ms": 20
+    },
+    "min_good_request_fraction": 0.9,
+    "ui": "simple",
+    "closed_loop": true
+  },
+  "lifecycle": {
+    "managed_launch": false,
+    "pair_warmup": false,
+    "production_gateway_warmup": false,
+    "artifact_acceptance": false
+  },
+  "prerequisites": [
+    {
+      "id": "two_distinct_nodes",
+      "requirement": "two distinct allocated nodes, each with a full set of 8 GPUs"
+    },
+    {
+      "id": "model_input",
+      "requirement": "@model_directory is readable and contains config.json and model weight files"
+    },
+    {
+      "id": "container_inputs",
+      "requirement": "serving and client container images are readable and the container runtime is available on both nodes"
+    },
+    {
+      "id": "gpu_visibility",
+      "requirement": "each node exposes exactly 8 GPU devices inside the serving container"
+    },
+    {
+      "id": "node_addresses",
+      "requirement": "allocated node addresses resolve for router-to-worker links"
+    },
+    {
+      "id": "official_client",
+      "requirement": "the unmodified official AIPerf command and its tokenizer are reachable"
+    }
+  ],
+  "postconditions": [
+    "prefill and decode worker health checks succeed before the router starts",
+    "router health succeeds before the official client starts",
+    "official AIPerf exits 0 and writes one export",
+    "launched worker and router processes are stopped after the client exits"
+  ],
+  "reference_profile": "ai-btc-reference"
+}
